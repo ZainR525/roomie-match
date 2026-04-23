@@ -65,11 +65,26 @@ The `Redis/` folder contains all in-memory caching logic built on top of the Mon
 1. Install dependencies: `npm install`
 2. Install and start Redis: `brew install redis && brew services start redis`
 3. Restore the MongoDB data: `mongorestore --uri="mongodb://localhost:27017/" --db roomie-match ./MongoDump`
-4. Start the Express server: `npm run dev:server`
+4. Start the Express server (Node + Redis backend): `npm run dev:server`
 5. Start the frontend: `npm run dev`
 6. Open `http://localhost:5173`
 
-The server connects to `redis://localhost:6379` by default. Override with `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` env vars.
+The Express server runs on `http://localhost:3000` and connects to Redis at `redis://localhost:6379` by default. Override with `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` env vars.
+
+### Redis-backed API Endpoints
+
+| Method | Route | Redis structure used |
+|---|---|---|
+| POST | `/api/auth/authenticate` | String — creates session |
+| GET | `/api/session/me` | String — reads session |
+| DELETE | `/api/session` | String — deletes session |
+| GET | `/api/listings/active` | String — cached listing feed |
+| GET | `/api/listings/top` | Sorted Set — top listings by interest |
+| POST | `/api/interests` | Set — adds interested user; invalidates caches |
+| GET | `/api/listings/:id/interested-users` | Set — reads interested renter IDs |
+| GET | `/api/users/:id/chats` | String — cached chat inbox |
+| GET | `/api/messages/chat` | List — cached message thread |
+| POST | `/api/messages` | List — appends message to thread |
 
 # Links
 - ## [Video Demo (Youtube)](https://youtu.be/b99GpZpWbyg)
