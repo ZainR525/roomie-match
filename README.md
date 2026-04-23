@@ -60,10 +60,16 @@ The `Redis/` folder contains all in-memory caching logic built on top of the Mon
 - `topListingsCache.ts` — **Sorted Set**: ranks listings by total interest count (5 min TTL)
 - `DataStructure.md` — design document describing each structure, its commands, and justification
 
-### Redis Setup
+### Running the App
 
-1. Install and start Redis locally: `brew install redis && brew services start redis`
-2. The server connects to `redis://localhost:6379` by default. Override with `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` env vars.
+1. Install dependencies: `npm install`
+2. Install and start Redis: `brew install redis && brew services start redis`
+3. Restore the MongoDB data: `mongorestore --uri="mongodb://localhost:27017/" --db roomie-match ./MongoDump`
+4. Start the Express server: `npm run dev:server`
+5. Start the frontend: `npm run dev`
+6. Open `http://localhost:5173`
+
+The server connects to `redis://localhost:6379` by default. Override with `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` env vars.
 
 # Links
 - ## [Video Demo (Youtube)](https://youtu.be/b99GpZpWbyg)
