@@ -18,13 +18,6 @@ RoomieMatch models how a roommate-finder platform stores:
 
 The system centralizes all data into one relational database so relationships are clear and easy to query. It supports preference matching, listing management, and user connection logs.
 
-## Installation
-
-1. Download the /MongoDump folder
-2. Start MongoDB on a local port
-3. Run `mongorestore --uri="mongodb://localhost:<port>/" --db roomie-match /path/to/MongoDump`
-4. The 'Users', 'Listings', and 'Messages' collections will be created on your Mongo server
-
 ## Project Structure
 
 ```
